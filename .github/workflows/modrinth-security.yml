@@ -25,6 +25,7 @@ jobs:
     env:
       MODRINTH_PROJECT_ID: "1tFrosnS"
       MODRINTH_PROJECT_NAME: "No Fog (ZeroXFog)"
+      VT_API_KEY: ${{ secrets.VIRUSTOTAL_API_KEY }}
     steps:
       - name: Install verification tools
         run: |
@@ -103,13 +104,15 @@ jobs:
           echo "- ClamAV: no detection in this scan" >> security-report/SECURITY-REPORT.md
 
       - name: Optional VirusTotal hash reputation lookup
-        if: ${{ secrets.VIRUSTOTAL_API_KEY != '' }}
-        env:
-          VT_API_KEY: ${{ secrets.VIRUSTOTAL_API_KEY }}
-          FILE_SHA256: ${{ steps.release.outputs.sha256 }}
         shell: bash
+        env:
+          FILE_SHA256: ${{ steps.release.outputs.sha256 }}
         run: |
           set -euo pipefail
+          if [ -z "${VT_API_KEY:-}" ]; then
+            echo "- VirusTotal: skipped (API key not configured)" >> security-report/SECURITY-REPORT.md
+            exit 0
+          fi
           CODE="$(curl --silent --show-error --output vt.json --write-out '%{http_code}' --header "x-apikey: $VT_API_KEY" "https://www.virustotal.com/api/v3/files/$FILE_SHA256" || true)"
           if [ "$CODE" = "200" ]; then
             jq '.data.attributes.last_analysis_stats' vt.json > security-report/VIRUSTOTAL-STATS.json
