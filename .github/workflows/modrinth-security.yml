@@ -1,0 +1,147 @@
+name: Modrinth release security verification
+
+on:
+  workflow_dispatch:
+  schedule:
+    - cron: "17 4 * * 1"
+  release:
+    types: [published]
+  push:
+    paths:
+      - ".github/workflows/modrinth-security.yml"
+
+permissions:
+  contents: read
+
+concurrency:
+  group: modrinth-security-${{ github.repository }}
+  cancel-in-progress: false
+
+jobs:
+  verify-latest-release:
+    name: Verify latest Modrinth ZIP
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    env:
+      MODRINTH_PROJECT_ID: "1tFrosnS"
+      MODRINTH_PROJECT_NAME: "No Fog (ZeroXFog)"
+      VT_API_KEY: ${{ secrets.VIRUSTOTAL_API_KEY }}
+    steps:
+      - name: Install verification tools
+        run: |
+          sudo apt-get update
+          sudo apt-get install --yes clamav clamav-freshclam unzip jq
+          sudo freshclam
+
+      - name: Download latest published Modrinth file and verify upstream hashes
+        id: release
+        shell: bash
+        run: |
+          set -euo pipefail
+          mkdir -p security-report
+          curl --fail --silent --show-error --retry 3 \
+            "https://api.modrinth.com/v2/project/${MODRINTH_PROJECT_ID}/version" \
+            -o versions.json
+
+          jq -e 'type == "array" and length > 0' versions.json >/dev/null
+          VERSION_ID="$(jq -r '.[0].id' versions.json)"
+          VERSION_NUMBER="$(jq -r '.[0].version_number' versions.json)"
+          FILE_COUNT="$(jq '.[0].files | length' versions.json)"
+          test "$FILE_COUNT" -gt 0
+
+          FILE_INDEX="$(jq -r '.[0].files | to_entries | (map(select(.value.primary == true)) | .[0].key) // 0' versions.json)"
+          FILE_JSON="$(jq -c ".[0].files[$FILE_INDEX]" versions.json)"
+          FILE_NAME="$(jq -r '.filename' <<<"$FILE_JSON")"
+          FILE_URL="$(jq -r '.url' <<<"$FILE_JSON")"
+          EXPECTED_SHA1="$(jq -r '.hashes.sha1 // empty' <<<"$FILE_JSON")"
+          EXPECTED_SHA512="$(jq -r '.hashes.sha512 // empty' <<<"$FILE_JSON")"
+
+          test -n "$FILE_NAME"
+          test -n "$FILE_URL"
+          [[ "$FILE_NAME" == *.zip ]]
+          test -n "$EXPECTED_SHA1"
+          test -n "$EXPECTED_SHA512"
+
+          curl --fail --location --silent --show-error --retry 3 "$FILE_URL" -o "security-report/$FILE_NAME"
+          printf '%s  %s\n' "$EXPECTED_SHA1" "security-report/$FILE_NAME" | sha1sum --check -
+          printf '%s  %s\n' "$EXPECTED_SHA512" "security-report/$FILE_NAME" | sha512sum --check -
+          unzip -t "security-report/$FILE_NAME" > security-report/ZIP-TEST.txt
+
+          SHA256="$(sha256sum "security-report/$FILE_NAME" | awk '{print $1}')"
+          {
+            echo "project=$MODRINTH_PROJECT_NAME"
+            echo "version=$VERSION_NUMBER"
+            echo "version_id=$VERSION_ID"
+            echo "filename=$FILE_NAME"
+            echo "sha256=$SHA256"
+          } >> "$GITHUB_OUTPUT"
+
+          printf '%s  %s\n' "$SHA256" "$FILE_NAME" > security-report/SHA256SUMS.txt
+          {
+            echo "# Release verification report"
+            echo
+            echo "- Project: $MODRINTH_PROJECT_NAME"
+            echo "- Modrinth version: $VERSION_NUMBER ($VERSION_ID)"
+            echo "- File: $FILE_NAME"
+            echo "- SHA-1: $EXPECTED_SHA1 (matches Modrinth API)"
+            echo "- SHA-512: $EXPECTED_SHA512 (matches Modrinth API)"
+            echo "- SHA-256: $SHA256"
+            echo "- ZIP integrity: passed"
+          } > security-report/SECURITY-REPORT.md
+
+      - name: Scan downloaded ZIP with ClamAV
+        shell: bash
+        run: |
+          set -euo pipefail
+          FILE="$(find security-report -maxdepth 1 -type f -name '*.zip' -print -quit)"
+          test -n "$FILE"
+          set +e
+          clamscan --infected --no-summary "$FILE" > security-report/CLAMAV-REPORT.txt 2>&1
+          RESULT=$?
+          set -e
+          cat security-report/CLAMAV-REPORT.txt
+          if [ "$RESULT" -eq 1 ]; then
+            echo "ClamAV detected a threat in the downloaded release." | tee -a security-report/SECURITY-REPORT.md
+            exit 1
+          elif [ "$RESULT" -ne 0 ]; then
+            echo "ClamAV scan failed with exit code $RESULT." | tee -a security-report/SECURITY-REPORT.md
+            exit "$RESULT"
+          fi
+          echo "- ClamAV: no detection in this scan" >> security-report/SECURITY-REPORT.md
+
+      - name: Check VirusTotal hash reputation when configured
+        if: env.VT_API_KEY != ''
+        shell: bash
+        env:
+          FILE_SHA256: ${{ steps.release.outputs.sha256 }}
+        run: |
+          set -euo pipefail
+          HTTP_CODE="$(curl --silent --show-error --output vt-response.json --write-out '%{http_code}' \
+            --header "x-apikey: $VT_API_KEY" \
+            "https://www.virustotal.com/api/v3/files/$FILE_SHA256")"
+          if [ "$HTTP_CODE" = "200" ]; then
+            jq -r '.data.attributes.last_analysis_stats' vt-response.json > security-report/VIRUSTOTAL-STATS.json
+            {
+              echo
+              echo "## VirusTotal hash reputation"
+              cat security-report/VIRUSTOTAL-STATS.json
+            } >> security-report/SECURITY-REPORT.md
+          elif [ "$HTTP_CODE" = "404" ]; then
+            echo "- VirusTotal: hash not found; no VirusTotal scan result is available." >> security-report/SECURITY-REPORT.md
+          else
+            echo "VirusTotal lookup returned HTTP $HTTP_CODE" | tee security-report/VIRUSTOTAL-LOOKUP-ERROR.txt
+            echo "- VirusTotal: lookup unavailable (HTTP $HTTP_CODE)." >> security-report/SECURITY-REPORT.md
+          fi
+
+      - name: Record VirusTotal as not configured
+        if: env.VT_API_KEY == ''
+        run: echo "- VirusTotal: skipped (VIRUSTOTAL_API_KEY secret is not configured)." >> security-report/SECURITY-REPORT.md
+
+      - name: Upload verification report and exact release file
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: modrinth-security-${{ github.run_number }}
+          path: security-report/
+          if-no-files-found: warn
+          retention-days: 90
