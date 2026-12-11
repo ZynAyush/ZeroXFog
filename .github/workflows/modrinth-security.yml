@@ -80,10 +80,20 @@ jobs:
             echo "- SHA-256: $SHA256"
           } > security-report/SECURITY-REPORT.md
 
-      - name: Update ClamAV signatures
-        run: sudo freshclam
+      - name: Update ClamAV signatures when available
+        id: clamavdb
+        shell: bash
+        run: |
+          if sudo freshclam; then
+            echo "available=true" >> "$GITHUB_OUTPUT"
+          else
+            echo "available=false" >> "$GITHUB_OUTPUT"
+            echo "- ClamAV: signature update unavailable; malware scan not performed" >> security-report/SECURITY-REPORT.md
+            echo "ClamAV signature update failed; continuing with upstream hash and ZIP integrity checks."
+          fi
 
       - name: Scan downloaded ZIP with ClamAV
+        if: ${{ steps.clamavdb.outputs.available == 'true' }}
         shell: bash
         run: |
           set -euo pipefail
