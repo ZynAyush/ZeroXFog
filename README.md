@@ -14,6 +14,7 @@ The `pack/` directory is the unpacked published release, **not the original edit
 
 - Version: **1.2** (published 2026-10-10)
 - File: `releases/1.2/ZeroFog-Sodium-v2.zip`
+- Pack metadata declares support for resource-pack formats 8–104 (Minecraft Java 1.18–26.4). This is a metadata range, not a claim that every version was separately tested.
 - Supports Minecraft Java versions listed on [Modrinth](https://modrinth.com/resourcepack/zeroxfog/versions).
 
 ## Features
@@ -29,7 +30,7 @@ Download the ZIP from this repository or [Modrinth](https://modrinth.com/resourc
 
 ## Release provenance
 
-The ZIP in `releases/` is the official published Modrinth release, downloaded directly from Modrinth and verified against its published SHA-1 and SHA-512 hashes. See [MODRINTH_RELEASES.md](MODRINTH_RELEASES.md). This is a release artifact, not the editable source project.
+The ZIP in `releases/` is the official published Modrinth release, downloaded directly from Modrinth and verified against its published SHA-1 and SHA-512 hashes. See [release provenance](docs/RELEASE_PROVENANCE.md). This is a release artifact, not the editable source project.
 
 ## License
 
