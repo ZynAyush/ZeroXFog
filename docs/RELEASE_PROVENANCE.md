@@ -4,6 +4,7 @@
 - Latest listed release: **1.2** (`g9U7aSyo`)
 - Published: 2026-10-10
 - Minecraft Java versions: 1.20–1.21.x, snapshots, 26.1–26.3 (see Modrinth for the complete list)
+- Resource-pack metadata range: formats 8–104 (Minecraft Java 1.18–26.4). This is a declared metadata range, not a claim that every version was separately tested.
 - Original filename: `ZeroFog-Sodium-v2.zip`
 - Repository path: `releases/1.2/ZeroFog-Sodium-v2.zip`
 - Size: 120,473 bytes
