@@ -1,5 +1,12 @@
 # ZeroXFog
 
+<p align="center">
+  <a href="https://modrinth.com/resourcepack/zeroxfog"><img src="https://img.shields.io/modrinth/dt/zeroxfog?logo=modrinth&label=downloads&color=1bd96a" alt="Modrinth downloads"></a>
+  <a href="https://modrinth.com/resourcepack/zeroxfog"><img src="https://img.shields.io/modrinth/game-versions/zeroxfog?label=Minecraft&color=green" alt="Supported Minecraft versions"></a>
+  <a href="https://github.com/ZynAyush/ZeroXFog/blob/main/LICENSE"><img src="https://img.shields.io/badge/license-All%20Rights%20Reserved-red" alt="All Rights Reserved"></a>
+</p>
+
+
 A Minecraft Java resource pack that removes distracting fog in the Nether, End, and caves while preserving the vanilla visual style.
 
 ## Repository layout
