@@ -1,6 +1,6 @@
 # Modrinth release provenance
 
-- Project: [ZeroXFog](https://modrinth.com/resourcepack/zeroxfog) (`1tFrosnS`)
+- Project: [ZeroXFog](https://modrinth.com/mod/zeroxfog) (`1tFrosnS`)
 - Latest listed release: **1.2** (`g9U7aSyo`)
 - Published: 2026-10-10
 - Minecraft Java versions: 1.20–1.21.x, snapshots, 26.1–26.3 (see Modrinth for the complete list)
