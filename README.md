@@ -6,14 +6,14 @@
 </p>
 
 <p align="center">
-  <a href="https://modrinth.com/resourcepack/zeroxfog"><img src="https://img.shields.io/modrinth/dt/zeroxfog?logo=modrinth&label=downloads&color=1bd96a" alt="Modrinth downloads"></a>
+  <a href="https://modrinth.com/mod/zeroxfog"><img src="https://img.shields.io/modrinth/dt/zeroxfog?logo=modrinth&label=downloads&color=1bd96a" alt="Modrinth downloads"></a>
   <img src="https://img.shields.io/badge/type-Resource%20pack-8A9A5B" alt="Resource pack">
   <img src="https://img.shields.io/badge/release-1.2-blue" alt="Release 1.2">
   <img src="https://img.shields.io/badge/license-ARR-red" alt="All Rights Reserved">
 </p>
 
 <p align="center">
-  <a href="https://modrinth.com/resourcepack/zeroxfog"><strong>Download on Modrinth</strong></a> ·
+  <a href="https://modrinth.com/mod/zeroxfog"><strong>Download on Modrinth</strong></a> ·
   <a href="https://zynayush.github.io/docs/zeroxfog/">Project guide</a> ·
   <a href="docs/RELEASE_PROVENANCE.md">Release provenance</a>
 </p>
@@ -33,7 +33,7 @@ ZeroXFog reduces distracting environmental fog while keeping Minecraft's familia
 
 ## Installation
 
-1. Download the ZIP from [Modrinth](https://modrinth.com/resourcepack/zeroxfog).
+1. Download the ZIP from [Modrinth](https://modrinth.com/mod/zeroxfog).
 2. Open Minecraft's Resource Packs menu.
 3. Select **Open Pack Folder**.
 4. Move the downloaded ZIP into the resource-pack folder.
