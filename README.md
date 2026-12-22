@@ -1,44 +1,69 @@
 # ZeroXFog
 
 <p align="center">
-  <a href="https://modrinth.com/resourcepack/zeroxfog"><img src="https://img.shields.io/modrinth/dt/zeroxfog?logo=modrinth&label=downloads&color=1bd96a" alt="Modrinth downloads"></a>
-  <a href="https://modrinth.com/resourcepack/zeroxfog"><img src="https://img.shields.io/modrinth/game-versions/zeroxfog?label=Minecraft&color=green" alt="Supported Minecraft versions"></a>
-  <a href="https://github.com/ZynAyush/ZeroXFog/blob/main/LICENSE"><img src="https://img.shields.io/badge/license-All%20Rights%20Reserved-red" alt="All Rights Reserved"></a>
+  <strong>Less fog. More visibility.</strong><br>
+  A Minecraft Java resource pack that reduces fog in the Nether, End and caves while retaining a familiar vanilla visual style.
 </p>
 
+<p align="center">
+  <a href="https://modrinth.com/resourcepack/zeroxfog"><img src="https://img.shields.io/modrinth/dt/zeroxfog?logo=modrinth&label=downloads&color=1bd96a" alt="Modrinth downloads"></a>
+  <a href="https://modrinth.com/resourcepack/zeroxfog/versions"><img src="https://img.shields.io/modrinth/game-versions/zeroxfog?label=Minecraft&color=green" alt="Minecraft versions"></a>
+  <img src="https://img.shields.io/badge/type-Resource%20pack-8A9A5B" alt="Resource pack">
+  <img src="https://img.shields.io/badge/release-1.2-blue" alt="Release 1.2">
+  <img src="https://img.shields.io/badge/license-ARR-red" alt="All Rights Reserved">
+</p>
 
-A Minecraft Java resource pack that removes distracting fog in the Nether, End, and caves while preserving the vanilla visual style.
+<p align="center">
+  <a href="https://modrinth.com/resourcepack/zeroxfog"><strong>Download on Modrinth</strong></a> ·
+  <a href="https://zynayush.github.io/docs/zeroxfog/">Project guide</a> ·
+  <a href="docs/RELEASE_PROVENANCE.md">Release provenance</a>
+</p>
 
-## Repository layout
+---
 
-- `pack/` — files extracted from the latest published release, preserving the resource-pack folder structure.
-- `releases/<version>/` — original ZIP downloaded from Modrinth.
-- `docs/RELEASE_PROVENANCE.md` — upstream version, download URL, file size, and checksum records.
+## Overview
 
-The `pack/` directory is the unpacked published release, **not the original editable authoring project**. The ZIP in `releases/` is retained unchanged.
-
-## Latest Modrinth release
-
-- Version: **1.2** (published 2026-10-10)
-- File: `releases/1.2/ZeroFog-Sodium-v2.zip`
-- Pack metadata declares support for resource-pack formats 8–104 (Minecraft Java 1.18–26.4). This is a metadata range, not a claim that every version was separately tested.
-- Supports Minecraft Java versions listed on [Modrinth](https://modrinth.com/resourcepack/zeroxfog/versions).
+ZeroXFog reduces distracting environmental fog while keeping Minecraft's familiar visual style. The published release also includes Sodium shader fog support.
 
 ## Features
 
-- Removes dimensional and distance fog.
-- Improves visibility in the Overworld, Nether, End, and caves.
+- Reduces dimensional and distance fog.
+- Improves visibility in the Nether, End and caves.
 - Includes Sodium shader fog support in the published release.
-- Preserves the familiar vanilla visual style.
+- Retains the vanilla visual style.
+
+## Compatibility
+
+The repository's pack metadata declares resource-pack formats **8–104** (Minecraft Java 1.18–26.4). This is a metadata range, not a claim that every version has been separately tested or has a dedicated release file.
+
+Check the [Modrinth versions page](https://modrinth.com/resourcepack/zeroxfog/versions) for the exact Minecraft versions attached to each downloadable release.
 
 ## Installation
 
-Download the ZIP from this repository or [Modrinth](https://modrinth.com/resourcepack/zeroxfog), then place it in `.minecraft/resourcepacks` and enable it in Minecraft's Resource Packs settings.
+1. Download the ZIP from [Modrinth](https://modrinth.com/resourcepack/zeroxfog).
+2. Open Minecraft's Resource Packs menu.
+3. Select **Open Pack Folder**.
+4. Move the downloaded ZIP into the resource-pack folder.
+5. Enable ZeroXFog in the Resource Packs menu.
 
-## Release provenance
+## Repository layout
 
-The ZIP in `releases/` is the official published Modrinth release, downloaded directly from Modrinth and verified against its published SHA-1 and SHA-512 hashes. See [release provenance](docs/RELEASE_PROVENANCE.md). This is a release artifact, not the editable source project.
+| Path | Purpose |
+|---|---|
+| `pack/` | Extracted files from the published resource pack |
+| `releases/<version>/` | Original release ZIP files |
+| `docs/RELEASE_PROVENANCE.md` | Upstream version, file details and checksum records |
+
+The `pack/` directory is an extracted copy of the published release, not the original editable authoring project. ZIP files in `releases/` are retained as release artifacts.
+
+## Release information
+
+- **Current repository release:** 1.2
+- **Published:** 10 October 2026
+- **Archived file:** `releases/1.2/ZeroFog-Sodium-v2.zip`
+
+See [release provenance](docs/RELEASE_PROVENANCE.md) for the upstream source and integrity details.
 
 ## License
 
-Modrinth lists this project as **All Rights Reserved (ARR)**. No license to reuse, modify, or redistribute the pack is granted by this repository.
+Modrinth lists ZeroXFog as **All Rights Reserved (ARR)**. This repository does not grant permission to reuse, modify or redistribute the pack.
