@@ -7,8 +7,6 @@
 
 <p align="center">
   <a href="https://modrinth.com/resourcepack/zeroxfog"><img src="https://img.shields.io/modrinth/dt/zeroxfog?logo=modrinth&label=downloads&color=1bd96a" alt="Modrinth downloads"></a>
-  <a href="https://modrinth.com/resourcepack/zeroxfog"><img src="https://img.shields.io/modrinth/version/zeroxfog?logo=modrinth&label=latest%20version" alt="Latest Modrinth version"></a>
-  <a href="https://modrinth.com/resourcepack/zeroxfog/versions"></a>
   <img src="https://img.shields.io/badge/type-Resource%20pack-8A9A5B" alt="Resource pack">
   <img src="https://img.shields.io/badge/release-1.2-blue" alt="Release 1.2">
   <img src="https://img.shields.io/badge/license-ARR-red" alt="All Rights Reserved">
