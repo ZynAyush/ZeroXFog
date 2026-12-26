@@ -9,7 +9,7 @@
   <a href="https://modrinth.com/mod/zeroxfog"><img src="https://img.shields.io/modrinth/dt/zeroxfog?logo=modrinth&label=downloads&color=1bd96a" alt="Modrinth downloads"></a>
   <img src="https://img.shields.io/badge/type-Resource%20pack-8A9A5B" alt="Resource pack">
   <img src="https://img.shields.io/badge/release-1.2-blue" alt="Release 1.2">
-  <img src="https://img.shields.io/badge/license-ARR-red" alt="All Rights Reserved">
+  <img src="https://img.shields.io/badge/license-MIT-yellow" alt="MIT License">
 </p>
 
 <p align="center">
@@ -53,4 +53,4 @@ See [release provenance](docs/RELEASE_PROVENANCE.md) for the upstream source and
 
 ## License
 
-**ARR — All Rights Reserved.**
+**MIT License.** Copyright (c) 2026 ZynAyush. See [LICENSE](LICENSE) for the full license text.
